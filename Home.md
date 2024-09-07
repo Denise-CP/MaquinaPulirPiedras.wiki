@@ -1,1 +1,1 @@
-Welcome to the MaquinaPulirPiedras wiki!
+###  Welcome to the MaquinaPulirPiedras wiki!
