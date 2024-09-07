@@ -1,5 +1,5 @@
 
-**Use unittest para crear la prueba que verifican la clase maquinapulirpiedra.python**
+**Use unittest para crear la prueba que verifica la clase maquinapulirpiedra.python**
 
 
 
