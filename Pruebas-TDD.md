@@ -1,33 +1,29 @@
+
+Use unittest para crear la prueba que verifican la clase maquinapulirpiedra.python
+
+
+
 import unittest
+from maquinapulirpiedra import maquinapulirpiedra
 
-class TestMaquinaPulirPiedras(unittest.TestCase):
+class TestMaquinaPulirPiedra(unittest.TestCase):
 
-    def setUp(self):
-        self.maquina = MaquinaPulirPiedras()
+    def test_inicializacion(self):
+        marmol = maquinapulirpiedra("marmol", "1")
+        self.assertEqual(marmol.piedra, "marmol")
+        self.assertEqual(marmol.pulido, "1")
+        self.assertFalse(marmol.comenzado)
 
-    def test_prender(self):
-        self.maquina.prender()
-        self.assertTrue(self.maquina.prendida)
+    def test_comenzar(self):
+        marmol = maquinapulirpiedra("marmol", "1")
+        marmol.comenzar()
+        self.assertTrue(marmol.comenzado)
 
-    def test_apagar(self):
-        self.maquina.prender()
-        self.maquina.apagar()
-        self.assertFalse(self.maquina.prendida)
-
-    def test_pulir_piedra(self):
-        self.maquina.prender()
-        resultado = self.maquina.pulir_piedra("granito")
-        self.assertEqual(resultado, "Piedra de granito pulida al nivel 3.")
-        self.assertEqual(self.maquina.piedras_pulidas, 1)
-
-    def test_pulir_sin_prender(self):
-        with self.assertRaises(Exception):
-            self.maquina.pulir_piedra("granito")
-
-    def test_tipo_piedra_invalido(self):
-        self.maquina.prender()
-        with self.assertRaises(ValueError):
-            self.maquina.pulir_piedra("diamante")
+    def test_terminar(self):
+        marmol = maquinapulirpiedra("marmol", "1")
+        marmol.comenzar()
+        marmol.terminar()
+        self.assertFalse(marmol.comenzado)
 
 if __name__ == "__main__":
     unittest.main()
