@@ -1,9 +1,10 @@
 
-**Use unittest para crear la prueba que verifican la clase maquinapulirpiedra.python **
+**Use unittest para crear la prueba que verifican la clase maquinapulirpiedra.python**
 
 
 
 import unittest
+
 from maquinapulirpiedra import maquinapulirpiedra
 
 class TestMaquinaPulirPiedra(unittest.TestCase):
