@@ -1,45 +1,61 @@
-**Tabla Pulido Piedras**
+**Tabla pulir piedras**
 
-Esta tabla contendrá información sobre los tipos de piedras, niveles de pulido, el estado de la máquina, y una clave foránea que podría representar algún tipo de relación entre las piedras o niveles.
+Diseño tabla base de datos
 
-**Atributos:**
-
-id_pulido (INT): Identificador único del pulido. Clave primaria (PK).
-tipo_piedra (VARCHAR): El nombre del tipo de piedra (granito, mármol, cuarzo, etc.).
-nivel_pulido (INT): El nivel de pulido alcanzado.
-maquina_prendida (BOOLEAN): Si la máquina estaba encendida (1) o apagada (0).
-fecha_pulido (TIMESTAMP): Fecha y hora del pulido.
-piedra_padre (INT): Clave foránea que referencia a otra piedra dentro de la misma tabla. Clave foránea (FK).
+![image](https://github.com/user-attachments/assets/e4d9be27-1700-4cbb-8dc3-df7f96cde9b3)
 
 
-CREATE TABLE PulidoPiedras 
+CREATE TABLE maquinapulirpiedras  (
 
-    id_pulido INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
     tipo_piedra VARCHAR(50) NOT NULL,
-    nivel_pulido INT NOT NULL,
-    maquina_prendida BOOLEAN NOT NULL,
-    fecha_pulido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    piedra_padre INT,
-    FOREIGN KEY (piedra_padre) REFERENCES PulidoPiedras(id_pulido)
+
+    nivel_pulido VARCHAR(10) NOT NULL,
+
+    estado_pulido BOOLEAN NOT NULL
+);
 
 
-**Descripción de los Atributos:**
+10 Sentencias select
 
-id_pulido: Clave primaria que identifica cada operación de pulido.
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('marmol', '1', 0);
 
-tipo_piedra: El nombre de la piedra (granito, mármol, cuarzo, etc.).
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('granito', '2', 0);
 
-nivel_pulido: Define el nivel de pulido alcanzado.
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('cuarzo', '3', 1);
 
-maquina_prendida: Indica si la máquina estaba encendida (1) o apagada (0).
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('piedra caliza', '1', 1);
 
-fecha_pulido: Fecha y hora en que se realizó el pulido.
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('marmol', '2', 0);
 
-piedra_padre: Clave foránea que referencia otro registro de pulido (opcional), lo que permite una relación entre las piedras si es necesario.
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('granito', '3', 1);
 
-**Ejemplo de Uso:**
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('marmol', '3', 1);
 
-La clave foránea piedra_padre podría usarse para establecer relaciones entre distintos pulidos de piedras. Por ejemplo, si una piedra de granito es pulida varias veces, puedes registrar en qué momento y con qué nivel de pulido fue pulida previamente.
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('cuarzo', '1', 0);
 
-Este diseño permite incluir tanto la clave primaria como la clave foránea dentro de la misma tabla, mientras que almacena toda la información de las piedras y la máquina de pulido en un solo lugar.
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('piedra caliza', '2', 0);
+
+INSERT INTO maquinapulirpiedras (tipo_piedra, nivel_pulido, estado_pulido) VALUES ('granito', '1', 1);
+
+
+
+Consultas select
+
+1. Selecciona todas las piedras en estado no comenzado
+SELECT * FROM maquinapulirpiedras WHERE estado_pulido = 0;
+
+2. Selecciona todas las piedras de mármol
+SELECT * FROM maquinapulirpiedras WHERE tipo_piedra = 'marmol';
+
+3. Selecciona las piedras con nivel de pulido 3
+SELECT * FROM maquinapulirpiedras WHERE nivel_pulido = '3';
+
+4. Cuenta cuántas piedras hay de cada tipo
+SELECT tipo_piedra, COUNT(*) FROM maquinapulirpiedras GROUP BY tipo_piedra;
+
+5. Selecciona las piedras cuyo pulido ha comenzado
+SELECT * FROM maquinapulirpiedras WHERE estado_pulido = 1;
+
 
